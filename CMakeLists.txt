@@ -4,10 +4,7 @@ project(lvgl C CXX)
 # Main include files of the project
 include_directories(${PROJECT_SOURCE_DIR}/main/inc)
 
-# Define options for LVGL
-option(LV_USE_DRAW_SDL "Use SDL draw unit" OFF)
 option(LV_USE_LIBPNG "Use libpng to decode PNG" ON)
-option(LV_USE_FREETYPE "Use freetype library" OFF)
 
 # Set C and C++ standards
 set(CMAKE_C_STANDARD 99)
