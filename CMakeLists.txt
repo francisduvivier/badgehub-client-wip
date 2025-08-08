@@ -47,11 +47,7 @@ target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_compile_definitions(main PRIVATE LV_USE_PNG=1)
 
 
-if(MSVC)
-    target_link_libraries(main lvgl ${SDL2_LIBRARIES} cjson CURL::libcurl)
-else()
-    target_link_libraries(main lvgl ${SDL2_LIBRARIES} m pthread cjson CURL::libcurl)
-endif()
+target_link_libraries(main lvgl ${SDL2_LIBRARIES} m pthread cjson CURL::libcurl)
 
 
 # Custom target to run the executable
