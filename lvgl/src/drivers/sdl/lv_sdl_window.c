@@ -325,32 +325,32 @@ static void sdl_event_handler(lv_timer_t * t)
 #endif
         lv_sdl_keyboard_handler(&event);
 
-        if(event.type == SDL_EVENT_WINDOW) {
-            lv_display_t * disp = lv_sdl_get_disp_from_win_id(event.window.windowID);
-            if(disp == NULL) continue;
-            lv_sdl_window_t * dsc = lv_display_get_driver_data(disp);
-            switch(event.window.type) {
-#if SDL_VERSION_ATLEAST(2, 0, 5)
-                case SDL_EVENT_WINDOW_TAKE_FOCUS:
-#endif
-                case SDL_EVENT_WINDOW_EXPOSED:
-                    window_update(disp);
-                    break;
-                case SDL_EVENT_WINDOW_RESIZED:
-                    dsc->ignore_size_chg = 1;
-                    int32_t hres = (int32_t)((float)(event.window.data1) / dsc->zoom);
-                    int32_t vres = (int32_t)((float)(event.window.data2) / dsc->zoom);
-                    lv_display_set_resolution(disp, hres, vres);
-                    dsc->ignore_size_chg = 0;
-                    lv_refr_now(disp);
-                    break;
-                case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
-                    lv_display_delete(disp);
-                    break;
-                default:
-                    break;
-            }
-        }
+//         if(event.type == SDL_EVENT_WINDOW) {
+//             lv_display_t * disp = lv_sdl_get_disp_from_win_id(event.window.windowID);
+//             if(disp == NULL) continue;
+//             lv_sdl_window_t * dsc = lv_display_get_driver_data(disp);
+//             switch(event.window.type) {
+// #if SDL_VERSION_ATLEAST(2, 0, 5)
+//                 case SDL_EVENT_WINDOW_TAKE_FOCUS:
+// #endif
+//                 case SDL_EVENT_WINDOW_EXPOSED:
+//                     window_update(disp);
+//                     break;
+//                 case SDL_EVENT_WINDOW_RESIZED:
+//                     dsc->ignore_size_chg = 1;
+//                     int32_t hres = (int32_t)((float)(event.window.data1) / dsc->zoom);
+//                     int32_t vres = (int32_t)((float)(event.window.data2) / dsc->zoom);
+//                     lv_display_set_resolution(disp, hres, vres);
+//                     dsc->ignore_size_chg = 0;
+//                     lv_refr_now(disp);
+//                     break;
+//                 case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+//                     lv_display_delete(disp);
+//                     break;
+//                 default:
+//                     break;
+//             }
+//         }
         if(event.type == SDL_EVENT_QUIT) {
             SDL_Quit();
             lv_deinit();
@@ -442,7 +442,7 @@ static void texture_resize(lv_display_t * disp)
     if(dsc->texture) SDL_DestroyTexture(dsc->texture);
 
 #if LV_COLOR_DEPTH == 32 || LV_COLOR_DEPTH == 1
-    SDL_PixelFormatEnum px_format =
+    SDL_PixelFormat px_format =
         SDL_PIXELFORMAT_XRGB8888; /*same as SDL_PIXELFORMAT_RGB888, but it's not supported in older versions*/
 #elif LV_COLOR_DEPTH == 24
     SDL_PixelFormatEnum px_format = SDL_PIXELFORMAT_BGR24;

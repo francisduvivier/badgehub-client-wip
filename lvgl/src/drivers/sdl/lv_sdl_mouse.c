@@ -120,9 +120,9 @@ void lv_sdl_mouse_handler(SDL_Event * event)
             win_id = event->tfinger.windowID;
 #endif
             break;
-        case SDL_EVENT_WINDOW:
-            win_id = event->window.windowID;
-            break;
+        // case SDL_EVENT_WINDOW:
+        //     win_id = event->window.windowID;
+        //     break;
         default:
             return;
     }
@@ -148,11 +148,11 @@ void lv_sdl_mouse_handler(SDL_Event * event)
     float zoom = lv_sdl_window_get_zoom(disp);
 
     switch(event->type) {
-        case SDL_EVENT_WINDOW:
-            if(event->window.type == SDL_EVENT_WINDOW_MOUSE_LEAVE) {
-                indev_dev->left_button_down = false;
-            }
-            break;
+        // case SDL_EVENT_WINDOW:
+        //     if(event->window.type == SDL_EVENT_WINDOW_MOUSE_LEAVE) {
+        //         indev_dev->left_button_down = false;
+        //     }
+        //     break;
         case SDL_EVENT_MOUSE_BUTTON_UP:
             if(event->button.button == SDL_BUTTON_LEFT)
                 indev_dev->left_button_down = false;

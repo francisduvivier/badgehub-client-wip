@@ -130,7 +130,7 @@ void lv_sdl_keyboard_handler(SDL_Event * event)
     /* We only care about SDL_KEYDOWN and SDL_TEXTINPUT events */
     switch(event->type) {
         case SDL_EVENT_KEY_DOWN: {                     /*Button press*/
-                const uint32_t ctrl_key = keycode_to_ctrl_key(event->key.keysym);
+                const uint32_t ctrl_key = keycode_to_ctrl_key(event->key.key);
                 if(ctrl_key == '\0')
                     return;
                 const size_t len = lv_strlen(dsc->buf);

@@ -15,8 +15,9 @@ set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 set(WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 
 # Find required packages
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(SDL3 REQUIRED sdl3)
+#find_package(PkgConfig REQUIRED)
+#pkg_check_modules(SDL3 REQUIRED sdl3)
+find_package(SDL3 REQUIRED)
 include_directories(${SDL3_INCLUDE_DIRS})
 find_package(CURL REQUIRED)
 

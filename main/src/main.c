@@ -6,7 +6,6 @@
 #include <unistd.h>
 #endif
 #include "lvgl/lvgl.h"
-#include <SDL.h>
 #include "app_home.h"
 
 static lv_display_t *hal_init(int32_t w, int32_t h);
