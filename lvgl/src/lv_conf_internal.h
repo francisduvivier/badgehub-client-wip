@@ -3771,7 +3771,7 @@
         #ifdef CONFIG_LV_SDL_INCLUDE_PATH
             #define LV_SDL_INCLUDE_PATH CONFIG_LV_SDL_INCLUDE_PATH
         #else
-            #define LV_SDL_INCLUDE_PATH     <SDL2/SDL.h>
+            #define LV_SDL_INCLUDE_PATH     <SDL3/SDL.h>
         #endif
     #endif
     #ifndef LV_SDL_RENDER_MODE

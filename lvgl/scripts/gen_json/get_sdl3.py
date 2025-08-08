@@ -5,7 +5,7 @@ import io
 import os
 
 
-SDL2_URL = 'https://github.com/libsdl-org/SDL/releases/download/release-2.26.5/SDL2-devel-2.26.5-VC.zip'  # NOQA
+SDL3_URL = 'https://github.com/libsdl-org/SDL/releases/download/release-3.1.0/SDL3-devel-3.1.0-VC.zip'  # NOQA
 
 
 def get_path(name: str, p: str) -> str:
@@ -20,7 +20,7 @@ def get_path(name: str, p: str) -> str:
                 return res
 
 
-def get_sdl2(path, url=SDL2_URL):
+def get_sdl3(path, url=SDL3_URL):
     import requests  # NOQA
 
     stream = io.BytesIO()
@@ -53,12 +53,12 @@ def get_sdl2(path, url=SDL2_URL):
             break
 
     include_path = get_path('include', path)
-    lib_path = get_path('lib\\x64', path)
-    dll_path = get_path('SDL2.dll', lib_path)
+    lib_path = get_path('lib\x64', path)
+    dll_path = get_path('SDL3.dll', lib_path)
 
     sdl_include_path = os.path.split(include_path)[0]
-    if not os.path.exists(os.path.join(sdl_include_path, 'SDL2')):
-        os.rename(include_path, os.path.join(sdl_include_path, 'SDL2'))
+    if not os.path.exists(os.path.join(sdl_include_path, 'SDL3')):
+        os.rename(include_path, os.path.join(sdl_include_path, 'SDL3'))
 
     zf.close()
     stream.close()

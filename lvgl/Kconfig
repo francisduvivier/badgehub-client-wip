@@ -1753,7 +1753,7 @@ menu "LVGL configuration"
 		config LV_SDL_INCLUDE_PATH
 			string "SDL include path"
 			depends on LV_USE_SDL
-			default "SDL2/SDL.h"
+			default "SDL3/SDL.h"
 
 		choice
 			prompt "SDL rendering mode"

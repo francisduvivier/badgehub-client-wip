@@ -15,21 +15,21 @@ Prerequisites
 
 Install SDL according to your platform.
 
-- Linux ``sudo apt install libsdl2-dev``
-- MacOS ``brew install sdl2``
+- Linux ``sudo apt install libsdl3-dev``
+- MacOS ``brew install sdl3``
 - Windows https://github.com/libsdl-org/SDL/releases
 
 
 Configure SDL Driver
 -----------------------
 
-1. Required linked libraries: -lSDL2
+1. Required linked libraries: -lSDL3
 2. Enable SDL driver support in lv_conf.h, CMake compiler definitions or KConfig.
 
     .. code-block:: c
 
         #define LV_USE_SDL  1
-        #define LV_SDL_INCLUDE_PATH <SDL2/SDL.h>
+        #define LV_SDL_INCLUDE_PATH <SDL3/SDL.h>
         #define SDL_HOR_RES 400
         #define SDL_VER_RES 400
 
@@ -40,7 +40,7 @@ Basic Usage
 
     #include <unistd.h>
     #define SDL_MAIN_HANDLED        /*To fix SDL's "undefined reference to WinMain" issue*/
-    #include <SDL2/SDL.h>
+    #include <SDL3/SDL.h>
     #include "drivers/sdl/lv_sdl_mouse.h"
     #include "drivers/sdl/lv_sdl_mousewheel.h"
     #include "drivers/sdl/lv_sdl_keyboard.h"
@@ -63,7 +63,7 @@ Basic Usage
         /* initialize lvgl */
         lv_init();
 
-        // Workaround for sdl2 `-m32` crash
+        // Workaround for sdl3 `-m32` crash
         // https://bugs.launchpad.net/ubuntu/+source/libsdl2/+bug/1775067/comments/7
         #ifndef WIN32
             setenv("DBUS_FATAL_WARNINGS", "0", 1);

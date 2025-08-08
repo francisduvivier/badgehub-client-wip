@@ -15,12 +15,14 @@ set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 set(WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 
 # Find required packages
-find_package(SDL2 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SDL3 REQUIRED sdl3)
+include_directories(${SDL3_INCLUDE_DIRS})
 find_package(CURL REQUIRED)
 
 # Add subdirectories
 add_subdirectory(lvgl)
-target_include_directories(lvgl PUBLIC ${PROJECT_SOURCE_DIR} ${SDL2_INCLUDE_DIRS})
+target_include_directories(lvgl PUBLIC ${PROJECT_SOURCE_DIR} ${SDL3_INCLUDE_DIRS})
 
 add_subdirectory(cjson)
 add_executable(main
@@ -39,7 +41,7 @@ target_include_directories(main PRIVATE ${PROJECT_SOURCE_DIR}/cjson)
 target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
 
 
-target_link_libraries(main lvgl ${SDL2_LIBRARIES} m pthread cjson CURL::libcurl)
+target_link_libraries(main lvgl ${SDL3_LIBRARIES} m pthread cjson CURL::libcurl)
 
 
 # Custom target to run the executable

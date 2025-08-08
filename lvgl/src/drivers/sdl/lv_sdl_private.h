@@ -17,7 +17,7 @@ extern "C" {
 
 #if LV_USE_SDL
 
-#include LV_SDL_INCLUDE_PATH
+#include <SDL3/SDL.h>
 
 /*********************
  *      DEFINES

@@ -8,14 +8,14 @@ This project is pre-configured for VSCode and should work work on Windows, Linux
 
 ### Install SDL and the build tools
 
-- **Windows (vcpkg):** `vcpkg install sdl2`  (`vcpkg` can be installed from [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg)) Also install either MinGW or another compier and `cmake`.
-- **macOS (Homebrew):** `brew install sdl2 cmake make`  
+- **Windows (vcpkg):** `vcpkg install sdl3`  (`vcpkg` can be installed from [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg)) Also install either MinGW or another compier and `cmake`.
+- **macOS (Homebrew):** `brew install sdl3 cmake make`  
 - **Linux:**  
-  - **Debian/Ubuntu:** `sudo apt install build-essential cmake libsdl2-dev`  
-  - **Arch:** `sudo pacman -S base-devel cmake sdl2`  
-  - **Fedora:** `sudo dnf install @development-tools cmake SDL2-devel`  
+  - **Debian/Ubuntu:** `sudo apt install build-essential cmake libsdl3-dev`  
+  - **Arch:** `sudo pacman -S base-devel cmake sdl3`  
+  - **Fedora:** `sudo dnf install @development-tools cmake SDL3-devel`  
 - **Manual Installation of SDL:** Download from [SDL’s website](https://github.com/libsdl-org/SDL/releases) and place headers/libraries in your project.
-- **Verify Installation:** `sdl2-config --version`, `cmake --version`, `gcc --version`, `g++ --version` (should return the installed version).  
+- **Verify Installation:** `sdl3-config --version`, `cmake --version`, `gcc --version`, `g++ --version` (should return the installed version).  
 
 ### Get the PC project
 

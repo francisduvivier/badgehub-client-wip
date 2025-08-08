@@ -88,13 +88,13 @@ def run(output_path, lv_conf_file, output_to_stdout, target_header, filter_priva
         include_dirs = [intermediate_dir, project_dir]
 
         if sys.platform.startswith('win'):
-            import get_sdl2
+            import get_sdl3
 
             try:
                 import pyMSVC  # NOQA
             except ImportError:
                 sys.stderr.write(
-                    '\nThe pyMSVC library is missing, '
+                    '\nThe pyMSVC library is missing, ' 
                     'please run "pip install pyMSVC" to install it.\n'
                 )
                 sys.stderr.flush()
@@ -103,8 +103,8 @@ def run(output_path, lv_conf_file, output_to_stdout, target_header, filter_priva
             env = pyMSVC.setup_environment()  # NOQA
             cpp_cmd = ['cl', '/std:c11', '/nologo', '/P']
             output_pp = f'/Fi"{pp_file}"'
-            sdl2_include, _ = get_sdl2.get_sdl2(intermediate_dir)
-            include_dirs.append(sdl2_include)
+            sdl3_include, _ = get_sdl3.get_sdl3(intermediate_dir)
+            include_dirs.append(sdl3_include)
             include_path_env_key = 'INCLUDE'
 
         elif sys.platform.startswith('darwin'):

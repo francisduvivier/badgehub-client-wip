@@ -8,7 +8,7 @@ libjpeg-turbo8-dev
 libfreetype6-dev
 libglew-dev
 libglfw3-dev
-libsdl2-dev
+libsdl3-dev
 libpng-dev:i386
 libjpeg-dev:i386
 libfreetype6-dev:i386

@@ -1,10 +1,10 @@
 /**
- * @file lv_sdl2.h
+ * @file lv_sdl3.h
  *
  */
 
-#ifndef LV_SDL2_H
-#define LV_SDL2_H
+#ifndef LV_SDL3_H
+#define LV_SDL3_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,8 +13,8 @@ extern "C" {
 /*********************
  *      INCLUDES
  *********************/
-#if LV_USE_OS == LV_OS_SDL2
-#include <SDL2/SDL.h>
+#if LV_USE_OS == LV_OS_SDL
+#include <SDL3/SDL.h>
 #include <stdbool.h>
 
 /*********************
@@ -46,10 +46,10 @@ typedef struct {
  *      MACROS
  **********************/
 
-#endif /*LV_USE_OS == LV_OS_SDL2*/
+#endif /*LV_USE_OS == LV_OS_SDL*/
 
 #ifdef __cplusplus
 } /*extern "C"*/
 #endif
 
-#endif /*LV_SDL2_H*/
+#endif /*LV_SDL3_H*/

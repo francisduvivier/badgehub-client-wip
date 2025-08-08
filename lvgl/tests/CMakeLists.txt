@@ -393,8 +393,8 @@ find_package(Freetype REQUIRED)
 include_directories(${FREETYPE_INCLUDE_DIRS})
 
 if(OPTIONS_SDL)
-    find_package(SDL2 REQUIRED)
-    include_directories(${SDL2_INCLUDE_DIRS})
+    find_package(SDL3 REQUIRED)
+    include_directories(${SDL3_INCLUDE_DIRS})
 endif()
 
 # libinput is required for the libinput device driver test case
@@ -517,7 +517,7 @@ foreach( test_case_fname ${TEST_CASE_FILES} )
             ${TEST_LIBS})
 
     if(OPTIONS_SDL)
-        target_link_libraries(${test_name} PRIVATE ${SDL_LIBRARY})
+        target_link_libraries(${test_name} PRIVATE ${SDL3_LIBRARIES})
     endif()
 
 	if (NOT $ENV{NON_AMD64_BUILD})
