@@ -4,7 +4,6 @@ project(lvgl C CXX)
 # Main include files of the project
 include_directories(${PROJECT_SOURCE_DIR}/main/inc)
 
-option(LV_USE_LIBPNG "Use libpng to decode PNG" ON)
 
 # Set C and C++ standards
 set(CMAKE_C_STANDARD 99)
@@ -18,9 +17,6 @@ set(WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 # Find required packages
 find_package(SDL2 REQUIRED)
 find_package(CURL REQUIRED)
-
-# Add compile definitions
-add_compile_definitions($<$<BOOL:${LV_USE_LIBPNG}>:LV_USE_LIBPNG=1>)
 
 # Add subdirectories
 add_subdirectory(lvgl)
@@ -41,7 +37,6 @@ target_include_directories(main PRIVATE ${PROJECT_SOURCE_DIR}/cjson)
 
 
 target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
-target_compile_definitions(main PRIVATE LV_USE_PNG=1)
 
 
 target_link_libraries(main lvgl ${SDL2_LIBRARIES} m pthread cjson CURL::libcurl)
@@ -50,11 +45,6 @@ target_link_libraries(main lvgl ${SDL2_LIBRARIES} m pthread cjson CURL::libcurl)
 # Custom target to run the executable
 add_custom_target(run COMMAND ${EXECUTABLE_OUTPUT_PATH}/main DEPENDS main)
 
-if(LV_USE_LIBPNG)
-    find_package(PNG REQUIRED)
-    target_include_directories(lvgl PUBLIC ${PNG_INCLUDE_DIRS})
-    target_link_libraries(main ${PNG_LIBRARIES})
-endif()
 
 # Debug build settings
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
